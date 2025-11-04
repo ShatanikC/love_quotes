@@ -3,6 +3,15 @@ import requests,random,pandas as pd
 
 st.set_page_config(page_title='To someone Special!',page_icon="❤️",layout='wide')
 st.title('For Someone Special')
+hide_st_style = """
+    <style>
+    #MainMenu {visibility: hidden;}     
+    footer {visibility: hidden;}        
+    header {visibility: hidden;}        
+    </style>
+    """
+
+st.markdown(hide_st_style, unsafe_allow_html=True)
 if 'logged_in' not in st.session_state:
     st.session_state.logged_in=False
 
@@ -78,4 +87,5 @@ def screen():
 if st.session_state.logged_in:
     image()
 else:
+
     screen()
